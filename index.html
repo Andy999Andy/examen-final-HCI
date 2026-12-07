@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Plataforma UX/UI Centrada en el Usuario</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO GLOBAL (30% Verde Petróleo) -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <span class="logo-badge" aria-hidden="true">CE</span>
+        <div>
+          <h1>Conecta Empleo</h1>
+          <p class="subtitle-header">Plataforma Inclusiva de Desarrollo Profesional</p>
+        </div>
+      </div>
+
+      <!-- Controles de Accesibilidad (Diseño Universal) -->
+      <div class="a11y-bar" role="group" aria-label="Opciones de accesibilidad">
+        <button type="button" class="a11y-btn" id="btn-font" aria-pressed="false">Letra Grande [A+]</button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">Alto Contraste</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN ENTRE LOS 3 SEGMENTOS -->
+  <nav class="tabs-wrapper" aria-label="Selección de perfil de usuario">
+    <div class="tabs-inner">
+      <div class="tabs-list" role="tablist">
+        <button type="button" role="tab" class="tab-trigger active" id="tab-seg1" aria-selected="true" aria-controls="panel-seg1" data-target="panel-seg1">
+          1. Buscadores en Movilidad
+        </button>
+        <button type="button" role="tab" class="tab-trigger" id="tab-seg2" aria-selected="false" aria-controls="panel-seg2" data-target="panel-seg2">
+          2. Especialistas y Analistas
+        </button>
+        <button type="button" role="tab" class="tab-trigger" id="tab-seg3" aria-selected="false" aria-controls="panel-seg3" data-target="panel-seg3">
+          3. Senior / Baja Visión
+        </button>
+      </div>
+      <span class="palette-tag">Paleta 60-30-10 · WCAG AA</span>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL (60% Marfil / Gris Piedra Claro) -->
+  <main>
+
+    <!-- ====================================================================
+         PANTALLA 1: BUSCADORES EN MOVILIDAD (MÓVIL / 1 MANO)
+         ==================================================================== -->
+    <section id="panel-seg1" class="segment-panel active" role="tabpanel" aria-labelledby="tab-seg1">
+      <div class="section-intro">
+        <h2>Segmento 1: Buscadores en Movilidad (Vista Mobile-First)</h2>
+        <p>Optimizado para uso con una sola mano, alertas de vencimiento, comprobante verificable y control del filtro IA.</p>
+      </div>
+
+      <div class="mobile-frame">
+        <div class="mobile-notch" aria-hidden="true"></div>
+
+        <div class="mobile-topbar">
+          <strong>CONECTA EMPLEO</strong>
+          <span class="pill-status">Perfil Maestro 100%</span>
+        </div>
+
+        <!-- Funcionalidad IA con Control del Usuario -->
+        <article class="ia-box">
+          <div class="ia-header">
+            <h3>[IA] Filtro Rápido y Alerta Temprana</h3>
+            <span class="badge-control">Control Activo</span>
+          </div>
+          <p id="ia-criteria-text" class="small-text">Criterio: Técnico TI · Mín. S/ 2,200 · Lima Sur</p>
+          <div class="btn-row">
+            <button type="button" class="btn-outline" id="btn-edit-criteria">Editar criterios</button>
+            <button type="button" class="btn-outline" id="btn-explain-ia">¿Por qué este match?</button>
+          </div>
+          <div id="ia-feedback-box" class="feedback-inline hidden" role="status"></div>
+        </article>
+
+        <!-- Tarjeta de Oferta Principal -->
+        <article class="card job-card">
+          <div class="card-top">
+            <h3>Soporte Redes Jr. - Empresa X</h3>
+            <span class="badge-urgent">! Vence hoy 6pm</span>
+          </div>
+          <p class="meta-text">S/ 2,400 · Híbrido · Datos prellenados ✓</p>
+          <div class="match-banner">✓ Cumples requisitos · Sin formulario largo</div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-accent" id="btn-apply-fast">POSTULAR EN 1 TOQUE</button>
+            <button type="button" class="btn-outline" id="btn-save-job">Recordar</button>
+          </div>
+        </article>
+
+        <!-- Comprobante Verificable de Envío -->
+        <article class="receipt-box" id="receipt-container">
+          <h4>Último envío: Técnico Helpdesk</h4>
+          <p class="receipt-code" id="receipt-status">Recibo #CE-884 verificado (Evita doble envío)</p>
+        </article>
+
+        <!-- Navegación Inferior (Principio de Elecciones: máx 3 opciones) -->
+        <div class="mobile-bottom-nav" role="group" aria-label="Navegación móvil inferior">
+          <button type="button" class="bottom-nav-btn active" data-mob="explorar">[Explorar]</button>
+          <button type="button" class="bottom-nav-btn" data-mob="guardados" id="saved-counter">Guardados (3)</button>
+          <button type="button" class="bottom-nav-btn" data-mob="recibos">Recibos (1)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PANTALLA 2: ESPECIALISTAS Y ANALISTAS (COMPARADOR Y BRECHAS)
+         ==================================================================== -->
+    <section id="panel-seg2" class="segment-panel" role="tabpanel" aria-labelledby="tab-seg2">
+      <div class="section-intro">
+        <h2>Segmento 2: Especialistas y Analistas en Crecimiento</h2>
+        <p>Tablero comparativo multicriterio (máximo 3 ofertas), simulador IA de certificaciones y línea de tiempo transparente.</p>
+      </div>
+
+      <div class="desktop-grid">
+        <!-- Columna Izquierda -->
+        <div class="left-col">
+          <!-- Simulador IA de Brechas Formativas -->
+          <article class="ia-box">
+            <h3>[IA] Simulador de Certificaciones</h3>
+            <p class="small-text">Brecha detectada: <strong>Certificación PMP / Gestión Ágil</strong></p>
+            <p class="highlight-green" id="sim-impact">+18% acceso a puestos Senior (Compatibilidad actual: 82%)</p>
+
+            <label class="checkbox-card">
+              <input type="checkbox" id="chk-simulate-cert">
+              <span>Simular certificación en mi perfil</span>
+            </label>
+
+            <button type="button" class="btn-outline full-width" id="btn-dismiss-ia">Descartar sugerencia IA</button>
+          </article>
+
+          <!-- Línea de Tiempo de Selección -->
+          <article class="card">
+            <h3>Línea de Tiempo de Selección</h3>
+            <p class="small-text">Postulación: <strong>Jefe de Proyectos TI</strong></p>
+            <ol class="timeline-list">
+              <li class="done">● CV Enviado (02 Dic)</li>
+              <li class="done">● Perfil Revisado (04 Dic)</li>
+              <li class="current">◉ Entrevista Técnica (En curso)</li>
+            </ol>
+            <p class="meta-text">Próxima respuesta estimada: Jueves 10:00 a. m.</p>
+          </article>
+        </div>
+
+        <!-- Columna Derecha: Tabla Comparativa -->
+        <div class="right-col">
+          <article class="card">
+            <div class="card-top">
+              <h3>Tablero Comparativo Multicriterio (Máx. 3 ofertas)</h3>
+              <span class="pill-status">Mapeo Lado a Lado</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criterio</th>
+                    <th scope="col">Oferta A: Analista Sr.</th>
+                    <th scope="col">Oferta B: Líder Proyecto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Requisitos</th>
+                    <td class="status-ok">✓ Cumples 100%</td>
+                    <td id="oferta-b-req" class="status-warn">! Falta Cert. PMP</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Remuneración</th>
+                    <td>S/ 6,200 + Bono anual</td>
+                    <td>S/ 7,000 Neto</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Modalidad</th>
+                    <td>100% Remoto</td>
+                    <td>Híbrido (Miraflores)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Crecimiento</th>
+                    <td>Plan carrera regional</td>
+                    <td>Beca maestría + EPS</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Acción</th>
+                    <td>
+                      <button type="button" class="btn-accent" onclick="confirmarPostulacion('Oferta A: Analista Sr.')">Postular</button>
+                    </td>
+                    <td>
+                      <button type="button" class="btn-outline" id="btn-oferta-b" onclick="verificarBrecha()">Ver brecha PMP</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="compare-feedback" class="feedback-inline hidden" role="status"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PANTALLA 3: ADULTOS SENIOR Y BAJA ALFABETIZACIÓN / BAJA VISIÓN
+         ==================================================================== -->
+    <section id="panel-seg3" class="segment-panel" role="tabpanel" aria-labelledby="tab-seg3">
+      <div class="section-intro">
+        <h2>Segmento 3: Adultos Senior y Personas con Baja Visión</h2>
+        <p>Interfaz guiada paso a paso, asistente en lenguaje natural sin tecnicismos y bóveda de privacidad por documento.</p>
+      </div>
+
+      <!-- Mapeo Horizontal Paso a Paso -->
+      <div class="stepper-bar" role="region" aria-label="Progreso de búsqueda guiada">
+        <span class="step-item">Paso 1: Lo que sabes hacer</span>
+        <span aria-hidden="true">───►</span>
+        <span class="step-item active">[ Paso 2: Tu Privacidad y Puestos ]</span>
+        <span aria-hidden="true">───►</span>
+        <span class="step-item">Paso 3: Enviar</span>
+      </div>
+
+      <div class="senior-grid">
+        <!-- Bloque Izquierdo: Asistente IA Guiado -->
+        <article class="ia-box large-padding">
+          <h3>[IA] Explorador de Habilidades Transferibles</h3>
+          <p>Cuéntanos con tus propias palabras qué sabes hacer:</p>
+
+          <button type="button" class="btn-voice" id="btn-voice-sim">
+            🎤 Presiona para dictar o escribir simple
+          </button>
+
+          <div class="skills-confirm-box">
+            <p><strong>Habilidades detectadas (confirma cuáles usar):</strong></p>
+            <label class="checkbox-card">
+              <input type="checkbox" checked class="skill-chk">
+              <span>Trato amable y atención al público</span>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" checked class="skill-chk">
+              <span>Manejo de caja e inventarios básicos</span>
+            </label>
+          </div>
+
+          <button type="button" class="btn-accent full-width" id="btn-find-senior-jobs">
+            Ver 4 puestos compatibles
+          </button>
+          <div id="senior-jobs-result" class="feedback-inline hidden" role="status"></div>
+        </article>
+
+        <!-- Bloque Derecho: Bóveda de Privacidad (Principio de Objetos) -->
+        <article class="card large-padding">
+          <h3>🔒 Bóveda de Privacidad de Documentos</h3>
+          <p class="small-text">Tú decides qué documento puede ver cada empresa:</p>
+
+          <div class="vault-item">
+            <div>
+              <strong>📄 Mi Hoja de Vida (CV)</strong>
+              <p id="status-doc-cv" class="status-ok">Estado: Visible solo si yo postulo [ACTIVO]</p>
+            </div>
+            <button type="button" class="btn-outline" data-doc="cv">Cambiar permiso</button>
+          </div>
+
+          <div class="vault-item">
+            <div>
+              <strong>🪪 Documento de Identidad y Antecedentes</strong>
+              <p id="status-doc-dni" class="status-warn">Estado: OCULTO (Nadie puede verlo) [PRIVADO]</p>
+            </div>
+            <button type="button" class="btn-outline" data-doc="dni">Cambiar permiso</button>
+          </div>
+
+          <button type="button" class="btn-secondary-solid full-width" id="btn-dictionary">
+            Diccionario de términos sencillos (?)
+          </button>
+          <div id="dictionary-box" class="feedback-inline hidden" role="region" aria-label="Diccionario de términos">
+            <strong>¿Qué significa "Modalidad Híbrida"?</strong> Significa que trabajas algunos días desde tu casa y otros días vas a la oficina o local.
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Conecta Empleo · Examen Final EB1 – HCI for UX Design (1ASI0784)</p>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
